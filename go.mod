@@ -3,7 +3,7 @@ module github.com/2dust/AndroidLibXrayLite
 go 1.27
 
 require (
-	github.com/apernet/quic-go v0.63.1-0.20261004180939-a10df75c260c
+	github.com/apernet/quic-go v0.65.1-0.20261109005002-2895f039137a
 	github.com/xtls/xray-core v1.260327.1-0.20261109052709-676eaf66f8f0
 	golang.org/x/mobile v0.0.0-20261011034528-197770444867
 )
@@ -57,7 +57,7 @@ require (
 	google.golang.org/protobuf v1.36.12 // indirect
 	gopkg.in/yaml.v2 v2.4.0 // indirect
 	layeh.com/gopher-luar v1.0.11 // indirect
-	lukechampine.com/blake3 v1.5.1 // indirect
+	lukechampine.com/blake3 v1.5.3 // indirect
 )
 
-replace github.com/xtls/xray-core => github.com/patterniha/xray-core v0.0.0-20261124210119-7131abd488e0
+replace github.com/xtls/xray-core => github.com/patterniha/xray-core v0.0.0-20261201112018-ab04d3e755df
