@@ -763,7 +763,7 @@ func (s *stallingServer) awaitConnections(t *testing.T, n int32) {
 func stallingConfig(server *stallingServer) string {
 	return fmt.Sprintf(`{
 		"log": {"loglevel": "none"},
-		"outbounds": [{"protocol": "socks", "settings": {"servers": [{"address": "127.0.0.1", "port": %d}]}}]
+		"outbounds": [{"protocol": "socks", "settings": {"address": "127.0.0.1", "port": %d}}]
 	}`, server.port)
 }
 
