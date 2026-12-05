@@ -151,6 +151,7 @@ func (x *CoreController) doShutdown() {
 // doStartLoop sets up and starts the Xray core
 func (x *CoreController) doStartLoop(configContent string) error {
 	log.Println("initializing core...")
+	reloadGeodataIfChanged()
 	config, err := coreserial.LoadJSONConfig(strings.NewReader(configContent))
 	if err != nil {
 		return fmt.Errorf("config error: %w", err)
