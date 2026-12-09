@@ -36,7 +36,7 @@ func TestStartLoopClosesWhatAFailedStartStarted(t *testing.T) {
 		controller.StopLoop()
 		t.Fatal("a start with an inbound on an address of no interface succeeded")
 	}
-	if controller.IsRunning || controller.coreInstance != nil || controller.statsManager != nil {
+	if controller.GetIsRunning() || controller.instance != nil || controller.stats != nil {
 		t.Error("the failed start left its instance with the controller")
 	}
 	address := fmt.Sprintf("127.0.0.1:%d", first)
@@ -60,7 +60,7 @@ func TestStartLoopClosesWhatAFailedStartStarted(t *testing.T) {
 		conn.Close()
 	}
 	controller.StopLoop()
-	if controller.IsRunning {
+	if controller.GetIsRunning() {
 		t.Error("the controller still runs after StopLoop")
 	}
 }
