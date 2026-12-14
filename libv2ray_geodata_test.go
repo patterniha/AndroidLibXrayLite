@@ -8,12 +8,11 @@ import (
 	"testing"
 	"time"
 
+	routingsession "github.com/xtls/xray-core/app/router/session"
 	coregeodata "github.com/xtls/xray-core/common/geodata"
 	corenet "github.com/xtls/xray-core/common/net"
 	"github.com/xtls/xray-core/common/serial"
 	"github.com/xtls/xray-core/common/session"
-	"github.com/xtls/xray-core/features/routing"
-	routingsession "github.com/xtls/xray-core/features/routing/session"
 )
 
 // writeGeodata writes the geodata file name to dir, of list, a geodata list as serial.ToTypedMessage marshals it,
@@ -46,7 +45,7 @@ func writeGeodataFiles(t *testing.T, dir string, domain string, ip [4]byte, chan
 // routeOf returns the tag of the outbound the running core of controller sends a connection to address by, or
 // "" when no rule takes it.
 func routeOf(controller *CoreController, address string) string {
-	router := controller.instance.GetFeature(routing.RouterType()).(routing.Router)
+	router := controller.instance.Router()
 	ctx := session.ContextWithOutbounds(context.Background(), []*session.Outbound{{
 		Target: corenet.TCPDestination(corenet.ParseAddress(address), 443),
 	}})

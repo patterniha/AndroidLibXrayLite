@@ -11,10 +11,10 @@ import (
 	"strings"
 	"time"
 
+	corestats "github.com/xtls/xray-core/app/stats"
 	corenet "github.com/xtls/xray-core/common/net"
 	"github.com/xtls/xray-core/common/session"
 	core "github.com/xtls/xray-core/core"
-	corestats "github.com/xtls/xray-core/features/stats"
 	coreserial "github.com/xtls/xray-core/infra/conf/serial"
 )
 

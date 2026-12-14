@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/xtls/xray-core/features/outbound"
+	"github.com/xtls/xray-core/app/outbound"
 )
 
 func TestPrefixOutboundTags(t *testing.T) {
@@ -673,7 +673,7 @@ func TestOpenExitDialsThroughTheHopsOfItsExitNode(t *testing.T) {
 	handlers := func() outbound.Manager {
 		delayInstance.Lock()
 		defer delayInstance.Unlock()
-		return delayInstance.instance.GetFeature(outbound.ManagerType()).(outbound.Manager)
+		return delayInstance.instance.OutboundManager()
 	}
 	if handlers().GetHandler("exit-node/hop") == nil || handlers().GetHandler("exit-node/proxy") != nil {
 		t.Error("the exit holds other outbounds than its exit-node and the hop it dials through")

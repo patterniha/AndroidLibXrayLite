@@ -15,9 +15,6 @@ import (
 	"github.com/xtls/xray-core/common/log"
 	"github.com/xtls/xray-core/common/serial"
 	core "github.com/xtls/xray-core/core"
-	"github.com/xtls/xray-core/features/inbound"
-	"github.com/xtls/xray-core/features/outbound"
-	"github.com/xtls/xray-core/features/routing"
 	json_reader "github.com/xtls/xray-core/infra/conf/json"
 	coreserial "github.com/xtls/xray-core/infra/conf/serial"
 	"github.com/xtls/xray-core/proxy/freedom"
@@ -166,7 +163,7 @@ func releaseDelayInstance() {
 // addDelayOutbounds adds the outbounds of a measurement to the shared instance. The returned function
 // removes and closes those it added, also after an error.
 func addDelayOutbounds(inst *core.Instance, configs []*core.OutboundHandlerConfig) (func(), error) {
-	outbounds := inst.GetFeature(outbound.ManagerType()).(outbound.Manager)
+	outbounds := inst.OutboundManager()
 	remove := func() {
 		for _, config := range configs {
 			if handler := outbounds.GetHandler(config.Tag); handler != nil {
@@ -272,15 +269,12 @@ func addExitInbound(inst *core.Instance) error {
 	if rules == nil {
 		return errors.New("the exit has no routing")
 	}
-	routes := inst.GetFeature(routing.RouterType()).(routing.Router)
+	routes := inst.Router()
 	if err := routes.AddRule(rules, true); err != nil {
 		return err
 	}
 	if err := core.AddInboundHandler(inst, config.Inbound[0]); err != nil {
-		// Xray keeps an inbound that did not start, such as one whose port was taken meanwhile, under
-		// its tag; left there, it would refuse the inbound of every later exit of the instance.
-		inbounds := inst.GetFeature(inbound.ManagerType()).(inbound.Manager)
-		inbounds.RemoveHandler(context.Background(), exitInboundTag)
+		// Xray drops an inbound that did not start, such as one whose port was taken meanwhile.
 		routes.RemoveRule(exitRuleTag)
 		return err
 	}
