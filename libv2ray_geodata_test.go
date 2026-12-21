@@ -45,7 +45,7 @@ func writeGeodataFiles(t *testing.T, dir string, domain string, ip [4]byte, chan
 // routeOf returns the tag of the outbound the running core of controller sends a connection to address by, or
 // "" when no rule takes it.
 func routeOf(controller *CoreController, address string) string {
-	router := controller.instance.Router()
+	router := controller.instance.Router
 	ctx := session.ContextWithOutbounds(context.Background(), []*session.Outbound{{
 		Target: corenet.TCPDestination(corenet.ParseAddress(address), 443),
 	}})

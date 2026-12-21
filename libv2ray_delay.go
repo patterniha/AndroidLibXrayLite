@@ -163,7 +163,7 @@ func releaseDelayInstance() {
 // addDelayOutbounds adds the outbounds of a measurement to the shared instance. The returned function
 // removes and closes those it added, also after an error.
 func addDelayOutbounds(inst *core.Instance, configs []*core.OutboundHandlerConfig) (func(), error) {
-	outbounds := inst.OutboundManager()
+	outbounds := inst.Outbound
 	remove := func() {
 		for _, config := range configs {
 			if handler := outbounds.GetHandler(config.Tag); handler != nil {
@@ -269,7 +269,7 @@ func addExitInbound(inst *core.Instance) error {
 	if rules == nil {
 		return errors.New("the exit has no routing")
 	}
-	routes := inst.Router()
+	routes := inst.Router
 	if err := routes.AddRule(rules, true); err != nil {
 		return err
 	}

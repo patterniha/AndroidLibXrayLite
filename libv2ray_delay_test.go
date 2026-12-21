@@ -673,7 +673,7 @@ func TestOpenExitDialsThroughTheHopsOfItsExitNode(t *testing.T) {
 	handlers := func() outbound.Manager {
 		delayInstance.Lock()
 		defer delayInstance.Unlock()
-		return delayInstance.instance.OutboundManager()
+		return delayInstance.instance.Outbound
 	}
 	if handlers().GetHandler("exit-node/hop") == nil || handlers().GetHandler("exit-node/proxy") != nil {
 		t.Error("the exit holds other outbounds than its exit-node and the hop it dials through")

@@ -144,7 +144,7 @@ func (x *CoreController) StartLoop(configContent string, tunFd int32) error {
 	}
 	x.instance = instance
 	x.probeContext, x.cancelProbes = context.WithCancel(context.Background())
-	x.stats = instance.Stats()
+	x.stats = instance.Stats
 	x.queueNotification(true)
 	return nil
 }
