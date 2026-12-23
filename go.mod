@@ -4,7 +4,7 @@ go 1.27
 
 require (
 	github.com/apernet/quic-go v0.65.1-0.20261109005002-2895f039137a
-	github.com/xtls/xray-core v1.260327.1-0.20261109052709-676eaf66f8f0
+	github.com/xtls/xray-core v1.260327.1-0.20261222153708-cb0b20ee851d
 	golang.org/x/mobile v0.0.0-20261117202452-47699113848a
 )
 

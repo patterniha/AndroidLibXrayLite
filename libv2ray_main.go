@@ -10,9 +10,9 @@ import (
 	"sync"
 
 	coreapplog "github.com/xtls/xray-core/app/log"
-	corestats "github.com/xtls/xray-core/app/stats"
 	corecommlog "github.com/xtls/xray-core/common/log"
 	core "github.com/xtls/xray-core/core"
+	corestats "github.com/xtls/xray-core/app/stats"
 	coreserial "github.com/xtls/xray-core/infra/conf/serial"
 	_ "github.com/xtls/xray-core/main/distro/all"
 	browser_dialer "github.com/xtls/xray-core/transport/internet/browser_dialer"
@@ -91,15 +91,17 @@ func InitCoreEnv(envPath string, key string) {
 }
 
 func init() {
-	// Xray reads its log handler creators without synchronization. Install the console one before use.
-	coreapplog.HandlerCreators[coreapplog.LogType_Console] =
-		func(lt coreapplog.LogType, options coreapplog.HandlerCreatorOptions) (corecommlog.Handler, error) {
-			return corecommlog.NewLogger(createStdoutLogWriter()), nil
-		}
+	// Xray reads HandlerCreators without synchronization. Install our console logger before use.
+	coreapplog.HandlerCreators[coreapplog.LogType_Console] = func(
+		lt coreapplog.LogType,
+		options coreapplog.HandlerCreatorOptions,
+	) (corecommlog.Handler, error) {
+		return corecommlog.NewLogger(createStdoutLogWriter()), nil
+	}
 }
 
 // NewCoreController initializes and returns a new CoreController instance
-// associated with the provided callback handler
+// and associates it with the provided callback handler
 func NewCoreController(s CoreCallbackHandler) *CoreController {
 	return &CoreController{callback: s}
 }
