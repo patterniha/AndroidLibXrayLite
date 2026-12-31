@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	routingsession "github.com/xtls/xray-core/app/router/session"
+	"github.com/xtls/xray-core/app/router"
 	coregeodata "github.com/xtls/xray-core/common/geodata"
 	corenet "github.com/xtls/xray-core/common/net"
 	"github.com/xtls/xray-core/common/serial"
@@ -45,15 +45,14 @@ func writeGeodataFiles(t *testing.T, dir string, domain string, ip [4]byte, chan
 // routeOf returns the tag of the outbound the running core of controller sends a connection to address by, or
 // "" when no rule takes it.
 func routeOf(controller *CoreController, address string) string {
-	router := controller.instance.Router
-	ctx := session.ContextWithOutbounds(context.Background(), []*session.Outbound{{
+	ctx := session.ContextWithOutbound(context.Background(), &session.Outbound{
 		Target: corenet.TCPDestination(corenet.ParseAddress(address), 443),
-	}})
-	route, err := router.PickRoute(routingsession.AsRoutingContext(ctx))
+	})
+	route, err := controller.instance.Router.PickRoute(router.ContextFromSession(ctx))
 	if err != nil {
 		return ""
 	}
-	return route.GetOutboundTag()
+	return route.OutboundTag
 }
 
 func TestACoreStartedAfterTheGeodataFilesChangedMatchesByTheNewOnes(t *testing.T) {
